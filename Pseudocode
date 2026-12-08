@@ -1,0 +1,68 @@
+BEGIN PublicTransportInformationSystem
+
+    DECLARE startLocation AS STRING
+    DECLARE destination AS STRING
+    DECLARE transportType AS STRING
+    DECLARE matchingRoutes AS LIST
+    DECLARE searchAgain AS STRING
+
+    REPEAT
+        DISPLAY "Enter starting location:"
+        READ startLocation
+
+        WHILE startLocationIsValid(startLocation) = FALSE DO
+            DISPLAY "Invalid starting location. Try again:"
+            READ startLocation
+        END WHILE
+
+        DISPLAY "Enter destination:"
+        READ destination
+
+        WHILE destinationIsValid(destination) = FALSE DO
+            DISPLAY "Invalid destination. Try again:"
+            READ destination
+        END WHILE
+
+        IF startLocation = destination THEN
+            DISPLAY "Starting location and destination cannot be the same."
+        ELSE
+            DISPLAY "Select transport type:"
+            DISPLAY "1. Poda-poda"
+            DISPLAY "2. Bus"
+            DISPLAY "3. Taxi"
+            DISPLAY "4. All"
+            READ transportType
+
+            matchingRoutes = findMatchingRoutes(
+                startLocation,
+                destination,
+                transportType
+            )
+
+            IF matchingRoutes IS EMPTY THEN
+                DISPLAY "No suitable route found."
+            ELSE
+                SORT matchingRoutes BY estimatedTravelTime ASCENDING
+
+                FOR EACH route IN matchingRoutes DO
+                    DISPLAY "Route:", route.routeNumber
+                    DISPLAY "Pickup point:", route.pickupPoint
+                    DISPLAY "Transport:", route.transportType
+                    DISPLAY "Fare: Le", route.estimatedFare
+                    DISPLAY "Travel time:", route.estimatedTravelTime, "minutes"
+                    DISPLAY "Status:", route.routeStatus
+                END FOR
+            END IF
+        END IF
+
+        DISPLAY "Search again? Enter Y or N:"
+        READ searchAgain
+    UNTIL searchAgain = "N"
+
+    DISPLAY "Thank you for using the system."
+
+END PublicTransportInformationSystem
+
+
+
+
