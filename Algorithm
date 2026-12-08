@@ -1,0 +1,19 @@
+Start the system.
+Display the available locations and transport options.
+Read the starting location.
+If the location is invalid, display an error and request it again.
+Read the destination.
+If the destination is invalid, display an error and request it again.
+If the starting location equals the destination, display an error and return to step 3.
+Read the preferred transport type.
+Search all registered routes.
+Add routes matching the locations and transport type to matchingRoutes.
+If no routes match, display “No suitable route found.”
+Otherwise, sort matching routes by estimated travel time in ascending order.
+Display each route’s number, pickup point, transport type, fare, travel time, and status.
+Ask whether the passenger wants to search again.
+Repeat from step 3 if the answer is yes.
+Otherwise, display a thank-you message and stop.
+
+                         
+
